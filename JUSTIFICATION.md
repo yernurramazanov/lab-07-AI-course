@@ -180,3 +180,20 @@ the fees of 4a; a sensitivity test where value iteration is given a *mis-estimat
 model error it takes before Q-learning or the sweep wins. Until then my recommendation of value iteration
 holds for a manager who trusts the model, and the ranking "Q-learning above the sweep" holds firmly only on
 shops with a fixed ordering cost.
+
+## 6. AI-use declaration
+
+I used Claude (Anthropic), running as the Claude Code agent, for most of this assignment. It read the README,
+the templates and `lab07_core.py`, and drafted `DECOMPOSITION.md`, which I reviewed and committed first, before
+the notebook was touched. It wrote the three functions I had to supply (`bellman_backup`, `epsilon_greedy`,
+`q_update`), ran the notebook top to bottom and helped choose the delivery fee K = 200 from the Part 4a table.
+It also drafted sections 1–5 of this document from the numbers the notebook printed. I uploaded the files to my
+fork through the GitHub web interface.
+
+Every number quoted here comes from my own notebook run and can be checked in the saved outputs and in
+`results.json`; none comes from the model's own knowledge. I checked the implementations against
+`check_bellman_backup` and `check_q_learning`, and I compared my fee-200 Q-learning results (46.2 and 86.2 tenge
+of regret after 30,000 and 100,000 days) with the reference numbers in the README, which match. I went through
+the principles cited in section 2 myself and can explain them: the backup is a contraction, Q-learning is
+stochastic approximation with a decaying step size, and the sweep is biased because it can only search
+order-up-to rules.
